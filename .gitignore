@@ -1,0 +1,10 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.huefold-*/
+*.mp4
+*.mjpeg
+*.wav
+.DS_Store
+Thumbs.db

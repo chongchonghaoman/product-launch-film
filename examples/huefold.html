@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Huefold — an 18-second motion study</title>
+<style>
+* { box-sizing:border-box }
+html,body { margin:0; height:100%; overflow:hidden; background:#08090e }
+body { display:grid; place-items:center; font-family:"Helvetica Neue",Arial,sans-serif; color:#11141b }
+main { position:absolute; width:1920px; height:1080px; overflow:hidden; transform-origin:50% 50%; cursor:pointer }
+section,.fill { position:absolute; inset:0; overflow:hidden }
+#day { background:radial-gradient(ellipse 44% 61% at 23% 35%,#e0e9fd,transparent 95%),
+  radial-gradient(ellipse 47% 57% at 89% 76%,#ffe3d5,transparent 95%),#faf9f8 }
+#night { visibility:hidden; background:radial-gradient(ellipse 48% 58% at 22% 38%,#172443,transparent 94%),
+  radial-gradient(ellipse 48% 50% at 88% 72%,#28151d,transparent 96%),#08090f; color:#fafafa }
+.center { position:absolute; display:grid; place-items:center; inset:0 }
+.type { font-size:126px; line-height:1.02; font-weight:650; letter-spacing:-.063em; white-space:nowrap }
+.serif { font:italic 1.10em/.9 Georgia,serif; letter-spacing:-.062em }
+.color { color:transparent; background:linear-gradient(110deg,#305cba 4%,#8658ac 47%,#eb6556 85%); background-clip:text }
+#night .color { background-image:linear-gradient(110deg,#92b5ff 2%,#f88d85 66%,#ffe4b2) }
+.art { display:block; width:100%; height:100% }
+.photo { position:absolute; overflow:hidden; background:#fafaf8; border:12px solid #fff; border-radius:41px;
+  box-shadow:0 40px 72px -22px #14284538,0 10px 16px #42659514 }
+#source { width:684px; height:684px; top:192px; left:226px }
+.scan { position:absolute; left:0; right:0; height:4px; background:#fff; box-shadow:0 0 25px 9px #ffeac9 }
+#strip { position:absolute; top:233px; left:1070px; display:grid; gap:19px }
+.swatch { width:540px; height:105px; padding:0 36px; display:flex; align-items:center; justify-content:space-between;
+  font:25px/1 Consolas,monospace; letter-spacing:.025em; border-radius:23px; box-shadow:0 17px 38px -14px #19344b30 }
+.swatch b { font:600 32px/1 Arial,sans-serif; letter-spacing:-.04em }
+#phone { position:absolute; width:410px; height:836px; left:755px; top:122px; transform-style:preserve-3d }
+.case,.rim,.screen,.glass,.button { position:absolute; inset:0; border-radius:68px }
+.case { background:linear-gradient(155deg,#efeef4 0%,#242936 14%,#8591a2 55%,#171922 85%,#555c6a) }
+.rim { box-shadow:inset 0 0 0 2px #9298a4,inset 0 0 0 7px #383d49,inset 0 0 0 9px #1b1b21;
+  background:#060709; transform:translateZ(1px) }
+.button { background:linear-gradient(to right,#2e353e,#999eab,#404750); left:-5px; top:211px; height:65px; width:6px; transform:translateZ(-10px) }
+.screen { inset:15px; border-radius:53px; background:#f8f7f4; overflow:hidden; transform:translateZ(2px) }
+.glass { inset:4px; transform:translateZ(3px); pointer-events:none; background:linear-gradient(117deg,transparent 27%,#ffffff20 46%,transparent 59%); background-size:260% 100% }
+.top { height:62px; display:flex; justify-content:space-between; align-items:center; padding:0 32px; font-size:16px; font-weight:700 }
+.top::after { content:""; position:absolute; left:133px; width:114px; height:32px; border-radius:30px; background:#070809 }
+.brand { font-size:37px; font-weight:700; letter-spacing:-.06em; display:flex; align-items:center; gap:10px; padding:16px 23px 22px }
+.mark { position:relative; width:1.04em; height:.94em; display:inline-block }
+.mark i { position:absolute; background:#f57d6b; width:.39em; height:.86em; border-radius:.2em; left:.34em; top:.04em }
+.mark i:first-child { transform:translate(-.25em,.04em) rotate(-28deg); background:#4a73ba }
+.mark i:last-child { transform:translate(.25em,.04em) rotate(28deg); background:#ffb37c }
+#screen-art { width:338px; height:340px; margin:auto; border-radius:27px; overflow:hidden; position:relative }
+.row { display:flex; align-items:center; justify-content:space-between; padding:24px 22px 15px; font-weight:bold; font-size:26px; letter-spacing:-.05em }
+.row small { font:15px Consolas,monospace; letter-spacing:0; color:#626772 }
+#chips { display:flex; height:91px; margin:0 21px; border-radius:20px; overflow:hidden }
+#chips i { flex:1 }
+#cta { margin:25px 21px; padding:19px; text-align:center; color:#fff; font-size:20px; border-radius:50px; background:#12141c; font-weight:600 }
+.home { width:128px; height:5px; position:absolute; bottom:9px; left:126px; border-radius:4px; background:#12141c }
+#shadow { position:absolute; background:radial-gradient(ellipse,#1b284b3b,transparent 68%); width:600px; height:58px; top:962px; left:660px }
+#caption { position:absolute; left:198px; top:391px; font-size:93px; line-height:1.01 }
+#caption small { display:block; font:500 28px/1 Arial,sans-serif; letter-spacing:-.015em; color:#535660; margin-top:38px }
+#copies { position:absolute; left:1275px; top:350px; display:grid; gap:22px }
+#copies .swatch { width:388px; height:108px }
+#copies b { font-size:25px }
+#copies span { font-size:20px }
+#poster { position:absolute; width:552px; height:724px; background:#ffba84; left:684px; top:182px;
+  box-shadow:0 40px 65px #0006; overflow:hidden; color:#172c53 }
+#poster strong { display:block; position:absolute; top:30px; left:32px; font:italic 127px/.85 Georgia,serif; letter-spacing:-.09em }
+#poster .sub { position:absolute; left:39px; top:166px; font-size:21px; letter-spacing:.01em }
+#poster .art { position:absolute; bottom:0; height:67% }
+#poster .folio { position:absolute; bottom:31px; display:flex; justify-content:space-between; width:100%; padding:0 33px; color:#fff; font-size:18px; letter-spacing:.08em }
+.print { position:absolute; overflow:hidden; width:493px; height:628px; top:235px; box-shadow:0 26px 60px #0006; color:#ffe6b1 }
+#album { left:209px; background:#426bb1 }
+#album div { margin:46px 0 0 34px; font-size:69px; font-weight:bold; line-height:.93; letter-spacing:-.078em }
+#album .disc { position:absolute; width:430px; height:430px; left:32px; top:269px; border-radius:100%; background:repeating-radial-gradient(#1e345d 0 3px,#233c6b 4px 6px) }
+#album .disc::after { content:""; position:absolute; inset:119px; border-radius:50%; background:radial-gradient(#132545 0 6%,#f57d6b 7% 100%) }
+#card { left:1218px; background:#f57d6b; color:#1c355f; text-align:center }
+#card div { font:italic 94px/1 Georgia,serif; letter-spacing:-.08em; margin-top:41px }
+#card small { display:block; margin:22px; font-size:17px; letter-spacing:.12em }
+#card svg { margin-top:30px }
+#end { display:flex; align-items:center; gap:.24em; font-size:139px; font-weight:700; letter-spacing:-.07em }
+#controls { position:fixed; left:50%; bottom:16px; transform:translateX(-50%); width:min(90vw,570px); display:flex; align-items:center;
+  gap:14px; background:#12141cf2; color:white; font:13px/1.2 monospace; padding:9px 16px; border-radius:22px; opacity:0; transition:opacity .2s }
+#controls:focus-within, #controls:hover, body.active #controls, body.paused #controls { opacity:1 }
+#controls input { min-width:0; flex:1; accent-color:#ff947e }
+#controls button { font:inherit; color:inherit; border:0; padding:4px; background:none; cursor:pointer }
+body.render #controls { display:none }
+</style>
+<body>
+<!-- Original vector scenery and concept UI. The fixed canvas is also the export surface. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#426bb1"/><stop offset=".31" stop-color="#bf9eb3"/>
+      <stop offset=".59" stop-color="#f57d6b"/><stop offset=".77" stop-color="#ffb37c"/><stop offset="1" stop-color="#ffe6b1"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#ffb37c"/><stop offset=".48" stop-color="#ba92a4"/><stop offset="1" stop-color="#426bb1"/>
+    </linearGradient>
+    <symbol id="coast" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">
+      <rect width="600" height="490" fill="url(#sky)"/>
+      <circle cx="376" cy="272" r="95" fill="#ffe6b1"/>
+      <path d="M0 294L57 276 112 280 160 324 208 352 231 380 310 400H0Z" fill="#a06784"/>
+      <path d="M600 272L567 282 550 312 516 316 482 343 444 359 390 390H600Z" fill="#885c81"/>
+      <path d="M0 327C87 290 120 378 190 369L226 399H0Z" fill="#77567c"/>
+      <path d="M0 390H600V600H0Z" fill="url(#sea)"/>
+      <g stroke="#ffe6b1" stroke-width="3.2" stroke-linecap="round" opacity=".83">
+        <path d="M325 394h88m-64 7h42m-70 6h76m-57 8h56m-40 11h50m-77 12h61m-38 14h25m-36 15h38m-15 17h30m-43 20h20m-4 21h9"/>
+      </g>
+      <path d="M600 331L533 343 495 378 465 383 446 406 433 414 514 425 570 444 600 447Z" fill="#394576"/>
+      <path d="M0 347L78 371 132 423 198 435 257 467 313 501 272 510 227 524 96 533 0 546Z" fill="#354b7a"/>
+      <path d="M600 397L508 453 485 487 442 507 407 544 323 568 256 600H600ZM0 442L70 478 127 529 210 561 251 600H0Z" fill="#1c355f"/>
+      <path d="M111 150q10-3 18 5 7-11 18-13m13 29q7-2 13 3 7-8 13-9m-72 38q5-2 10 1 4-5 8-6" fill="none" stroke="#1c355f" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+<main id="stage" aria-label="Huefold, a fictional color palette app. Click to play or pause.">
+  <section id="day">
+    <div class="center"><div id="opening" class="type">Keep the <span class="serif color">sunset.</span></div></div>
+    <div id="source" class="photo"><div class="fill scenery"></div><div id="scan" class="scan"></div></div>
+    <div id="strip"></div>
+    <div class="center"><div id="line" class="type">Five <span class="serif color">colors.</span></div></div>
+    <div id="shadow"></div>
+    <div id="phone">
+      <div class="button"></div><div class="button" style="top:292px"></div><div class="rim"></div>
+      <div class="screen">
+        <div class="top"><span>9:41</span><svg width="59" height="16" viewBox="0 0 59 16" fill="#101119">
+          <path d="M0 14V9H3V14ZM5 14V7H8V14ZM10 14V4H13V14ZM15 14V1H18V14Z"/>
+          <rect x="28" y="2" width="26" height="12" rx="3" fill="none" stroke="#101119"/><rect x="30" y="4" width="22" height="8" rx="2"/><path d="M56 6h2v4h-2Z"/>
+        </svg></div>
+        <div class="brand"><span class="mark"></span>Huefold</div>
+        <div id="screen-art" class="scenery"></div>
+        <div class="row">Last light <small>05 COLORS</small></div>
+        <div id="chips"></div><div id="cta">Copy palette</div>
+        <div class="home"></div>
+      </div>
+      <div id="glass" class="glass"></div>
+    </div>
+    <div id="caption" class="type">One tap.<br><span class="serif color">All yours.</span><small>Copy the palette.</small></div>
+    <div id="copies"></div>
+  </section>
+  <section id="night">
+    <div class="center"><div class="type" id="use">Put it <span class="serif color">to work.</span></div></div>
+    <div class="print" id="album"><div>AFTER<br>HOURS</div><span class="disc"></span></div>
+    <div class="print" id="card"><div>Paloma</div><small>COASTAL CAFÉ</small>
+      <svg width="496" height="464" viewBox="0 0 496 464">
+        <g id="bloom" fill="#ffe6b1"></g><circle cx="248" cy="211" r="54" fill="#1c355f"/>
+      </svg>
+    </div>
+    <div id="poster"><div class="scenery"></div><strong>Riviera</strong><span class="sub">A guide to the western coast.</span><div class="folio">TRAVEL SERIES <span>VOL. 01</span></div></div>
+    <div class="center"><div id="tagline" class="type">One sky. <span class="serif color">Many lives.</span></div></div>
+    <div class="center"><div id="end"><span class="mark"></span>Huefold</div></div>
+  </section>
+</main>
+<div id="controls"><button id="toggle">Pause</button><input id="timeline" type="range" min="0" max="18" step="0.016666666666666666" aria-label="Film time"><span id="clock"></span></div>
+<script>
+const $ = id => document.getElementById(id);
+const colors = [['Dusk','#1C355F'],['Tide','#426BB1'],['Horizon','#F57D6B'],['Apricot','#FFB37C'],['Sun','#FFE6B1']];
+for (const item of document.querySelectorAll('.scenery')) {
+  item.innerHTML = '<svg class="art" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice"><use href="#coast"/></svg>';
+}
+for (const mark of document.querySelectorAll('.mark')) mark.innerHTML = '<i></i><i></i><i></i>';
+colors.forEach(([name,hex],i) => {
+  const card = document.createElement('div');
+  card.className = 'swatch';
+  card.style.background = hex;
+  card.style.color = i < 2 ? '#fff' : '#1a2032';
+  card.innerHTML = '<b>'+name+'</b><span>'+hex+'</span>';
+  $('strip').append(card);
+  if (i === 0 || i === 2 || i === 4) $('copies').append(card.cloneNode(true));
+  const chip = document.createElement('i');
+  chip.style.background = hex;
+  $('chips').append(chip);
+});
+for (let i=1; i<=8; ++i) {
+  const layer = document.createElement('div');
+  layer.className = 'case';
+  layer.style.transform = 'translateZ('+(-2.1*i)+'px)';
+  $('phone').prepend(layer);
+}
+for (let i=0; i<16; ++i) {
+  const petal = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+  for (const [key,value] of Object.entries({cx:248,cy:103,rx:31,ry:103,transform:'rotate('+i*22.5+' 248 211)'}))
+    petal.setAttribute(key,value);
+  $('bloom').append(petal);
+}
+const clamp = n => Math.min(1,Math.max(0,n));
+const smooth = u => u < .5 ? 4*u**3 : 1-(-2*u+2)**3/2;
+const out = u => 1-(1-u)**5;
+function pose(el,alpha,x=0,y=0,scale=1,ry=0,rz=0) {
+  el.style.visibility = alpha > 0 ? 'visible' : 'hidden';
+  el.style.opacity = clamp(alpha);
+  el.style.transform = 'perspective(1950px) translate3d('+x+'px,'+y+'px,0) scale('+scale+') rotateY('+ry+'deg) rotateZ('+rz+'deg)';
+}
+// Every visual property depends on the requested time, including the reverse seek.
+window.seek = function seek(seconds) {
+  const t = Math.min(18,Math.max(0,seconds));
+  const r = (a,b) => clamp((t-a)/(b-a));
+  const ease = (a,b) => smooth(r(a,b));
+  const show = (a,b,d=.32) => ease(a,a+d)*(1-ease(b-d,b));
+  function title(id,a,b) {
+    const q=out(r(a,a+.72)), z=r(b-.31,b)**3;
+    const el=$(id);
+    pose(el,show(a,b,.27),0,(1-q)*54-z*36,1+.023*(1-q));
+    el.style.letterSpacing = (-.063+.079*(1-q))+'em';
+  }
+  title('opening',.06,2.26);
+  const sweep=ease(2.48,3.92), leave=ease(4.46,4.93);
+  pose($('source'),show(1.96,4.93),270*(1-out(r(1.96,2.85))),44*(1-sweep)-leave*76,.90+.10*out(r(1.96,3.05)),19-15*sweep,-6+5*sweep);
+  pose($('scan'),show(2.46,3.96,.2),0,655*sweep);
+  Array.from($('strip').children).forEach((el,i) => {
+    const a=2.51+i*.193, p=out(r(a,a+.82));
+    pose(el,show(a,4.93-i*.033,.29),-478*(1-p),38*(1-p)-76*leave,.71+.29*p,-32*(1-p),-4*(1-p));
+  });
+  title('line',4.73,5.94);
+  const rise=out(r(5.73,6.86)), slide=ease(7.16,8.36);
+  const px=198*(1-slide), py=197*(1-rise)+Math.cos(t*2.1)*6;
+  const angle=47*(1-rise)+12-23*slide+Math.sin(t*1.6)*2;
+  pose($('phone'),ease(5.73,6.10),px,py,.85+.15*rise,angle,-3+3*slide);
+  pose($('shadow'),ease(5.8,6.5),px,0,.88+.1*slide);
+  $('glass').style.backgroundPosition=(35+angle*1.6)+'% center';
+  pose($('caption'),show(6.15,10.41,.35),-45*(1-out(r(6.15,6.92))),-25*ease(10,10.41));
+  const copied=ease(7.45,7.68);
+  $('cta').textContent = t>=7.56 ? 'Palette copied' : 'Copy palette';
+  $('cta').style.backgroundColor=t>=7.56?'#345a9d':'#12141c';
+  $('cta').style.transform='scale('+(1-.06*Math.sin(copied*Math.PI))+')';
+  Array.from($('copies').children).forEach((el,i) => {
+    const a=7.64+i*.234, p=out(r(a,a+.81));
+    pose(el,show(a,10.41,.32),-169*(1-p),Math.sin(t*2.6+i)*5-32*ease(10.04,10.41),.8+.20*p,-24*(1-p),-5+i*4);
+  });
+  // Keep the phone opaque behind this mask until the last corner is covered.
+  const flip=ease(10.42,10.97);
+  $('night').style.clipPath=flip>=1?'none':'circle('+1150*flip+'px at 960px 560px)';
+  $('night').style.visibility=flip>0?'visible':'hidden';
+  $('day').style.visibility=flip>=1?'hidden':'visible';
+  // Child visibility is animated too, so hide inactive layers at the compositor.
+  $('day').style.opacity=flip>=1?0:1;
+  $('night').style.opacity=flip>0?1:0;
+  title('use',10.79,11.96);
+  const zoom=out(r(11.74,12.98)), fan=ease(12.87,13.87), exit=ease(14.91,15.34);
+  pose($('poster'),show(11.74,15.34,.33),0,101*(1-zoom)-60*exit,(1.25-.18*zoom-.09*fan)*(1-.04*exit),-22*(1-zoom),3*(1-fan));
+  pose($('album'),show(12.85,15.27,.37),508*(1-fan),30*fan-57*exit,.85+.15*fan,17-10*fan,-10*fan);
+  pose($('card'),show(12.85,15.27,.37),-508*(1-fan),30*fan-57*exit,.85+.15*fan,-17+10*fan,10*fan);
+  title('tagline',15.17,16.76);
+  pose($('end'),ease(16.60,17.08),0,32*(1-out(r(16.60,17.41))),.92+.08*out(r(16.60,17.30)));
+  $('timeline').value=t;
+  $('clock').textContent=t.toFixed(2)+' / 18s';
+};
+function resize() { $('stage').style.transform='scale('+Math.min(innerWidth/1920,innerHeight/1080)+')' }
+window.addEventListener('resize',resize);
+resize();
+const render = new URLSearchParams(location.search).has('render');
+document.body.classList.toggle('render',render);
+let playing=false, start=0, raf=0, wakeTimer=0;
+function play(on) {
+  playing=on;
+  document.body.classList.toggle('paused',!playing);
+  cancelAnimationFrame(raf);
+  $('toggle').textContent=playing?'Pause':'Play';
+  if (!on) return;
+  const at=Number($('timeline').value);
+  start=performance.now()-(at>=17.999?0:at*1000);
+  function tick(now) {
+    const t=Math.max(0,(now-start)/1000);
+    window.seek(t);
+    if(t<18) raf=requestAnimationFrame(tick); else play(false);
+  }
+  raf=requestAnimationFrame(tick);
+}
+function wake() {
+  document.body.classList.add('active');
+  clearTimeout(wakeTimer);
+  wakeTimer=setTimeout(()=>document.body.classList.remove('active'),1800);
+}
+if(render) window.seek(0);
+else {
+  $('stage').onclick=$('toggle').onclick=()=>{play(!playing);wake()};
+  $('timeline').oninput=e=>{play(false);window.seek(Number(e.target.value))};
+  window.addEventListener('pointermove',wake);
+  window.addEventListener('keydown',e=>{
+    if(e.code==='Space' && e.target===document.body) {e.preventDefault();play(!playing);wake()}
+  });
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.seek(reduce?9:0);
+  play(!reduce);
+  if(reduce) wake();
+}
+</script>
+</body>
+</html>
