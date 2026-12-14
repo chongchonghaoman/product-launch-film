@@ -5,8 +5,8 @@
 <h1 align="center">用 18 秒讲清一个功能</h1>
 
 <p align="center">
-  给 Agent 一段录屏、一组截图或可运行的项目。<br>
-  从分镜到配乐，做一支能放上首页的产品发布片。
+  把录屏、截图或项目交给 Agent。<br>
+  从分镜到配乐，做一支产品发布片。
 </p>
 
 <p align="center">
@@ -49,7 +49,7 @@ npx skills add chongchonghaoman/product-launch-film
 
 **Product Launch Film 是一份给 Agent 的制作指南。** 它把分镜、运镜、音效和验片步骤写在一个 Markdown 文件里。只写分镜时，能读文件的 Agent 就能用。要导出视频，Agent 还需要运行代码、渲染浏览器画面和调用 FFmpeg 的权限。
 
-## 10.42 秒，手机为什么没消失？
+## 10.42 秒，先别移走手机
 
 手机、文字和色卡一起消失，观众会先看到一帧空白。这里让文字与色卡先离开，手机留在原位。深色圆幕从中心展开，直到盖住四角，下一幕才接管画面。
 
@@ -59,7 +59,7 @@ npx skills add chongchonghaoman/product-launch-film
 
 这也是整支片子的分界线。前半段回答「它怎么用」，后半段回答「我能用它做出什么」。
 
-| 时间 | 镜头里发生的事 | 换成你的产品时 |
+| 时间 | 样片分镜 | 换成你的产品 |
 | :--- | :--- | :--- |
 | `00.00–02.26` | “Keep the sunset.” | 用一句话说出用户的愿望。 |
 | `02.26–05.73` | 扫过晚霞，五枚色卡依次浮现 | 把原始输入和第一次结果放在同一画面里。 |
@@ -71,7 +71,7 @@ npx skills add chongchonghaoman/product-launch-film
 
 下载 [单文件动画](https://github.com/chongchonghaoman/product-launch-film/releases/download/v1.0.0/huefold.html) 后用浏览器打开。点击画面暂停，拖动进度条查看转场。这个版本没有声音，插画、概念界面与动效都在同一份 HTML 里。
 
-| 想改什么 | 从哪里开始 |
+| 改动 | 从哪里开始 |
 | --- | --- |
 | 配色、图案和文案 | [huefold.html](examples/huefold.html) 里的 `colors`、`#coast` 和字卡 |
 | 镜头、转场和停顿 | 同一文件里的 `window.seek(t)`，用秒定位到任意一帧 |
